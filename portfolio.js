@@ -2,6 +2,22 @@
 /* ====== EDIT YOUR PROJECTS HERE ======
    image: put a file path like "images/tedx.jpg" to replace the placeholder art */
 const PROJECTS = [
+  {title:"Samudra Heights", short:"3D property viewer", cat:"Frontend · Three.js", big:"Samudra Heights", year:"2026", role:"Designer & developer", tools:"React, TypeScript, Three.js, React Three Fiber, GSAP", a:"#1f5f6b", b:"#0d2a30", c:"#8ff0d8", shape:"interface",
+   image:"img/tower-home.jpg",
+   links:[{label:"Open the live 3D viewer", href:"samudra-heights/"}, {label:"Code on GitHub", href:"https://github.com/shannenanthony/samudra-heights"}],
+   desc:"Samudra Heights is an interactive 3D property viewer for an invented residential tower. Buyers pick a floor, look inside, check prices and see the view from the balcony, by day or at sunset. I built it with AI-assisted coding.",
+   highlights:[
+     "GSAP lifts the floors above to reveal the one you choose, and moves the camera between views.",
+     "The sky, sun, reflections and window lights blend smoothly from day to sunset.",
+     "Shared and instanced 3D shapes keep it light, and phones skip the heaviest effects.",
+     "The building, landscape, textures and sky are made in code. People and furniture are free CC0 models by Quaternius."
+   ],
+   gallery:[
+     {src:"img/tower-home.jpg", label:"The tower, with homes and prices (sample data)", wide:true},
+     {src:"img/tower-floor.jpg", label:"A floor opened up"},
+     {src:"img/tower-balcony.jpg", label:"Sunset from a balcony"},
+     {src:"img/tower-sunset.jpg", label:"The building at sunset"}
+   ]},
   {title:"CIGEN", short:"Restaurant AI", cat:"Frontend · Next.js", big:"CIGEN", year:"2026", role:"Designer & developer", tools:"Next.js, React, TypeScript, Supabase, Gemini", a:"#e0612f", b:"#1c1713", c:"#f4a62a", shape:"interface",
    image:"img/cigen-home.jpg",
    desc:"CIGEN is a restaurant platform. An AI agent takes orders and bookings in Hindi, English and Hinglish, and the owner and kitchen see them live. I built it with AI-assisted coding.",
@@ -71,7 +87,7 @@ const flyUI=$('#flyUI'), flySides=$('#flySides'), glow=$('.glow');
 const introMap=$('.intro-map');
 
 /* Floor colours in project order. Mix in a small amount of the card accent. */
-const FLOOR_PALETTE=['#71301c','#631e10','#491e16','#793215','#604221','#73501c','#412521','#5a2a14'];
+const FLOOR_PALETTE=['#1d4a50','#71301c','#631e10','#491e16','#793215','#604221','#73501c','#412521','#5a2a14'];
 const floorTones=PROJECTS.map((p,i)=>`color-mix(in srgb, ${FLOOR_PALETTE[i]} 85%, ${i===0?'var(--or)':p.c})`);
 const boundary=(a,b)=>`color-mix(in srgb, ${a}, ${b})`;
 const grid=`<svg class="zone-grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -102,7 +118,8 @@ const COL=[
   [-.225, .270,.37,-9,10,-.24],
   [ .359, .174,.39, 5,-11,-.37],
   [ .139, .292,.36,-4,-7,.05],
-  [-.060,-.330,.34, 6, 6,-.36]
+  [-.060,-.330,.34, 6, 6,-.36],
+  [-.045, .335,.33,-5, 5,-.42]
 ];
 
 /* scroll timeline, in screen heights */
@@ -338,7 +355,7 @@ addEventListener('keydown',e=>{
   if (openIdx >= 0) {
     if (e.key === 'Escape') closeDetail();
     if (e.key === 'Tab') {
-      const first = $('#dPrev');
+      const first = $('#dLinks a') ?? $('#dPrev');
       const last = $('#dClose');
       if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
@@ -370,6 +387,9 @@ function fill(i){
   $('#dRole').textContent=p.role; $('#dYear').textContent=p.year; $('#dTools').textContent=p.tools;
   ['#dRole','#dYear','#dTools'].forEach(id=>{const el=$(id);el.parentElement.hidden=!el.textContent});
   $('#dDesc').textContent=p.desc;
+  const links=$('#dLinks');
+  links.hidden=!p.links;
+  links.innerHTML=(p.links ?? []).map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
   const highlights = $('#dHighlights');
   highlights.hidden = !p.highlights;
   highlights.innerHTML = (p.highlights ?? []).map(item => `<li>${esc(item)}</li>`).join('');

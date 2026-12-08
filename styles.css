@@ -171,3 +171,9 @@ a{color:inherit}
   .zone-card{width:100%;pointer-events:auto}
 }
 .d-meta>[hidden]{display:none}
+
+.d-links{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.d-links[hidden]{display:none}
+.d-links a{padding:12px 20px;border-radius:999px;border:1px solid #ffffff40;color:var(--ink);font-weight:600;text-decoration:none}
+.d-links a:first-child{background:var(--or);border-color:var(--or);color:#160a04}
+.d-links a:hover{border-color:var(--ink)}
