@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shannen Anthony | Frontend Portfolio</title>
+<meta name="description" content="Shannen Anthony’s frontend portfolio, featuring an interactive site built with HTML, CSS, and JavaScript, plus selected design and media work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Grenze+Gotisch:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="portfolio.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <button class="logo" id="logo">Shannen Anthony</button>
+  <nav aria-label="Portfolio"><button data-go="about">About</button><button data-go="work">Work</button><button data-go="contact">Contact</button></nav>
+</header>
+
+<section id="scroller">
+  <div class="stage">
+    <div class="glow"></div>
+    <svg class="intro-map" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="map-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+          <circle cx="9" cy="9" r=".75" fill="#e6a478" opacity=".28"/>
+        </pattern>
+      </defs>
+      <rect width="1000" height="600" fill="url(#map-dots)"/>
+      <g class="map-routes" fill="none" stroke-linejoin="round">
+        <path pathLength="1" d="M-30 256H100L165 191H290L332 233H428L475 280H535"/>
+        <path pathLength="1" d="M1030 125H883L793 215H700L644 271H556L514 313"/>
+        <path pathLength="1" d="M137 630V519L242 414H348L405 357H475L516 316"/>
+        <path pathLength="1" d="M1024 440H880L802 362H709L658 311H555"/>
+      </g>
+      <g fill="#efaa72">
+        <circle cx="332" cy="233" r="2"/><circle cx="644" cy="271" r="2"/>
+        <circle cx="348" cy="414" r="2"/><circle cx="709" cy="362" r="2"/>
+      </g>
+    </svg>
+    <!-- The collage and docked avatar sit above the runway. -->
+    <div class="scene" id="scene"></div>
+    <div class="hero-text" id="heroText">
+      <h1>Shannen Anthony<span>.</span></h1>
+      <div class="hero-intro">
+        <p class="hero-role">Frontend Developer</p>
+        <p>I build interactive websites with React and JavaScript. My background in design, video, and games shapes how I work with layout and motion.</p>
+      </div>
+    </div>
+    <div class="hint" id="hint">Scroll ↓</div>
+    <section class="flythrough" id="work" aria-label="Selected Work">
+      <div class="runway" id="runway"></div>
+      <div class="runway-shade" aria-hidden="true"></div>
+    </section>
+    <div class="fly-sides" id="flySides" aria-hidden="true">
+      <div class="fly-side fly-side-left">
+        <svg class="wire wire-cube" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M13 25h42v42H13zM13 25l14-14h42v42L55 67M55 25l14-14M27 11v42h42M13 67l14-14"/>
+        </svg>
+        <span class="fly-meta" id="flyYear"></span>
+      </div>
+      <div class="fly-side fly-side-right">
+        <svg class="wire wire-ring" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="40" r="29"/><ellipse cx="40" cy="40" rx="29" ry="12"/><ellipse cx="40" cy="40" rx="12" ry="29"/>
+        </svg>
+        <span class="fly-meta" id="flyRole"></span>
+        <svg class="wire wire-pyramid" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M40 9 11 58l32 13 27-18L40 9l3 62M11 58l27-16 32 11M40 9l-2 33"/>
+        </svg>
+      </div>
+    </div>
+    <div class="fly-ui" id="flyUI" aria-hidden="true">
+      <div><small id="lCat"></small><b id="lTitle"></b></div>
+      <b id="lCount"></b>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="contact">
+    <h2>Let’s build for the <span>web</span>.</h2>
+    <div class="links">
+      <a href="mailto:shannenanthony49@gmail.com">Email <span>shannenanthony49@gmail.com</span></a>
+      <a href="https://github.com/shannenanthony" target="_blank" rel="noopener">GitHub <span>/shannenanthony</span></a>
+      <a href="https://www.linkedin.com/in/shannen-anthony-1659702b1" target="_blank" rel="noopener">LinkedIn <span>/in/shannen-anthony-1659702b1</span></a>
+      <a href="https://www.behance.net/shannenanthony" target="_blank" rel="noopener">Behance <span>/shannenanthony</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="d-scroll" id="dScroll">
+    <div class="d-hero" id="dHero"></div>
+    <div class="d-body">
+      <p class="d-cat" id="dCat"></p>
+      <h2 id="dTitle"></h2>
+      <dl class="d-meta"><div><dt>Role</dt><dd id="dRole"></dd></div><div><dt>Year</dt><dd id="dYear"></dd></div><div><dt>Tools</dt><dd id="dTools"></dd></div></dl>
+      <p class="d-desc" id="dDesc"></p>
+      <ul class="d-highlights" id="dHighlights" hidden></ul>
+      <div class="d-gallery" id="dGal"></div>
+      <div class="d-nav"><button id="dPrev">← Previous</button><button id="dNext">Next →</button></div>
+    </div>
+  </div>
+  <button class="d-close" id="dClose">✕ Close</button>
+</div>
+
+</body>
+</html>
